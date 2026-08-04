@@ -48,3 +48,7 @@ npm.cmd run check
 ```
 
 O banco local fica em `data/radar.sqlite` e é ignorado pelo Git. Para Postgres, S3/R2 e agendamento recorrente, a próxima etapa é trocar os adaptadores de persistência e armazenamento mantendo a API e o domínio atuais.
+
+## Publicação de demonstração
+
+O arquivo `render.yaml` prepara um Web Service Render no plano gratuito, em modo demo e com health check em `/api/health`. Essa publicação é adequada para revisão visual e demonstração do fluxo; o SQLite local do serviço pode ser reiniciado ou perdido em novas instâncias. Para uso compartilhado com histórico confiável, configure Postgres antes de ativar coletas reais.

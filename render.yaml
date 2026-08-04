@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: radar-de-oportunidades
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: COLLECTOR_MODE
+        value: demo
+      - key: MEDIA_STORAGE
+        value: metadata-only
