@@ -7,7 +7,9 @@
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
     "test": "node --test",
-    "check": "node --check server.mjs"
+    "check": "node --check server.mjs && node --check public/app.js && node --check scripts/agent-health.mjs",
+    "agent:health": "node scripts/agent-health.mjs",
+    "verify": "npm run agent:health && npm test && npm run check"
   },
   "engines": {
     "node": ">=22.5"
