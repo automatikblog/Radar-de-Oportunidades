@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <title>Radar de Oportunidades</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">R</span><span>Radar<span class="muted">/opps</span></span></div>
+        <div class="eyebrow">CENTRAL DE INTELIGÊNCIA</div>
+        <nav id="nav">
+          <button class="nav-item active" data-view="overview"><span>◈</span> Visão geral</button>
+          <button class="nav-item" data-view="advertisers"><span>◎</span> Anunciantes</button>
+          <button class="nav-item" data-view="opportunities"><span>↗</span> Oportunidades</button>
+          <button class="nav-item" data-view="runs"><span>◷</span> Execuções</button>
+          <button class="nav-item" data-view="settings"><span>⚙</span> Configurações</button>
+        </nav>
+        <div class="sidebar-footer"><span class="status-dot"></span> Ambiente local <span class="version">MVP 0.1</span></div>
+      </aside>
+      <main class="main">
+        <header class="topbar"><div><div class="eyebrow" id="view-label">PAINEL</div><h1 id="view-title">Visão geral</h1></div><div class="top-actions"><a class="button ghost" href="/api/report.json">↓ JSON</a><a class="button ghost" href="/api/report.csv">↓ CSV</a><button class="button primary" id="quick-add">+ Novo anunciante</button></div></header>
+        <div id="toast" class="toast"></div>
+        <section id="app" class="content"></section>
+      </main>
+    </div>
+    <dialog id="advertiser-dialog"><form method="dialog" id="advertiser-form"><div class="dialog-head"><div><div class="eyebrow">MONITORAMENTO</div><h2>Cadastrar anunciante</h2></div><button class="icon-button" value="cancel">×</button></div><label>Nome do anunciante<input name="name" required placeholder="Ex.: Método Aurora" /></label><label>URL pública da Meta Ads Library<input name="ads_library_url" type="url" required placeholder="https://www.facebook.com/ads/library/?..." /></label><div class="form-grid"><label>País<input name="country" value="BR" maxlength="2" /></label><label>Nicho<input name="niche" placeholder="Ex.: produtividade" /></label></div><p class="hint">A URL é validada contra hosts locais e redes privadas. A coleta demo usa dados sintéticos e não acessa a conta do Gmail/Chrome.</p><div class="dialog-actions"><button class="button ghost" value="cancel">Cancelar</button><button class="button primary" value="default">Cadastrar</button></div></form></dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
